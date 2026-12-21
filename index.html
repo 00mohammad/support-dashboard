@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Center</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+
+    <main class="app">
+
+      <header class="topbar">
+        <div class="brand">
+          <h1>Support Center</h1>
+          <p>Manage your support requests</p>
+        </div>
+
+        <button class="primary new-request" id="new-request">
+          + New Request
+        </button>
+      </header>
+
+      <section class="category-row" id="categories">
+        <button class="category active" data-category="flight">Flight</button>
+        <button class="category" data-category="hotel">Hotel</button>
+        <button class="category" data-category="rail">Rail</button>
+        <button class="category" data-category="other">Other</button>
+      </section>
+
+      <section class="filter-panel">
+
+        <h2>Filters</h2>
+
+        <div class="filter-grid">
+
+          <label>
+            From Date
+            <input type="date" id="fromDate">
+          </label>
+
+          <label>
+            To Date
+            <input type="date" id="toDate">
+          </label>
+
+          <label>
+            Reference
+            <input type="text" id="reference" placeholder="Reference number">
+          </label>
+
+          <label>
+            Priority
+            <select id="priority">
+              <option value>All Priorities</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <label>
+            Type
+            <select id="type">
+              <option value>All Types</option>
+            </select>
+          </label>
+
+          <button class="primary" id="searchBtn">Search</button>
+          <button class="secondary" id="resetBtn">Reset</button>
+
+        </div>
+      </section>
+
+      <section class="requests">
+
+        <nav class="status-tabs">
+          <button class="tab selected" data-status="unread">
+            Unread <b data-count="unread">(0)</b>
+          </button>
+
+          <button class="tab" data-status="open">
+            Open <b data-count="open">(0)</b>
+          </button>
+
+          <button class="tab" data-status="in_process">
+            In Process <b data-count="in_process">(0)</b>
+          </button>
+
+          <button class="tab" data-status="need_reply">
+            Need Reply <b data-count="need_reply">(0)</b>
+          </button>
+
+          <button class="tab" data-status="closed">
+            Closed <b data-count="closed">(0)</b>
+          </button>
+        </nav>
+
+        <div class="requests-heading">
+          <h2>Support Requests</h2>
+          <span id="totalCount">0</span>
+        </div>
+
+        <div class="sort">
+          <label>Sort By</label>
+
+          <select id="sortBy">
+            <option value="createdAt">Creation Date</option>
+            <option value="updatedAt">Updated Date</option>
+            <option value="priority">Priority</option>
+            <option value="reference">Reference</option>
+          </select>
+
+          <select id="sortDirection">
+            <option value="desc">Newest</option>
+            <option value="asc">Oldest</option>
+          </select>
+        </div>
+
+        <div id="requestList" class="request-list">
+          Loading requests...
+        </div>
+
+        <footer class="pagination">
+          <span id="paginationInfo"></span>
+
+          <div id="paginationControls"></div>
+
+          <label>
+            Rows:
+            <select id="pageSize">
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
+              <option>100</option>
+            </select>
+          </label>
+        </footer>
+
+      </section>
+
+      <dialog id="detailDialog" class="dialog">
+        <button class="dialog-close" data-close>Close</button>
+        <div id="detailContent"></div>
+      </dialog>
+
+      <dialog id="newRequestDialog" class="dialog">
+
+        <button class="dialog-close" data-close>Close</button>
+
+        <h2>New Support Request</h2>
+
+        <form id="newRequestForm" class="new-form">
+
+          <label>
+            Category
+            <select name="category" required>
+              <option value="flight">Flight</option>
+              <option value="hotel">Hotel</option>
+              <option value="rail">Rail</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Type
+            <input name="type" required>
+          </label>
+
+          <label>
+            Priority
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <label>
+            PO Number
+            <input name="poNumber">
+          </label>
+
+          <label>
+            Subject
+            <input name="subject" required>
+          </label>
+
+          <label>
+            Description
+            <textarea name="description" required></textarea>
+          </label>
+
+          <button type="submit" class="primary">
+            Submit Request
+          </button>
+
+          <p id="formMessage"></p>
+
+        </form>
+      </dialog>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+
+  </body>
+</html>
