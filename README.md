@@ -2,12 +2,16 @@
 
 A simple Support Center Dashboard built with HTML, CSS, and JavaScript.
 
-### Run locally
+### Live Demo
+
+https://00mohammad.github.io/support-dashboard/
+
+### Run Locally
 
 1. Open the project folder in VS Code.
 2. Run `index.html` using Live Server.
 
-### Project files
+### Project Files
 
 - `index.html` – Page structure
 - `style.css` – Styling and responsive design
